@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Shared theme tokens for all BuildLogic apps using @buildlogic/ui.
+ * Brand action blue (#2563eb) stays readable in light and dark.
+ * `.dark` and `.theme-dark` are aliases so app toggles interoperate.
+ */
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 36%;
+    /* Brand blue #2563eb */
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 91% 50%;
+    --radius: 0.5rem;
+
+    /* Hex aliases for non-Tailwind consumers */
+    --brand-action: #2563eb;
+    --brand-action-hover: #1d4ed8;
+    --on-brand-action: #ffffff;
+    --text-primary: hsl(var(--foreground));
+    --text-muted: hsl(var(--muted-foreground));
+    --surface: hsl(var(--card));
+    --border-color: hsl(var(--border));
+  }
+
+  .dark,
+  .theme-dark {
+    --background: 222.2 47.4% 11.2%;
+    --foreground: 210 40% 98%;
+    --card: 217.2 32.6% 17.5%;
+    --card-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 72%;
+    /* Keep brand blue for CTAs in dark mode */
+    --primary: 213 94% 68%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 210 40% 98%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 25%;
+    --input: 217.2 32.6% 25%;
+    --ring: 213 94% 68%;
+
+    --brand-action: #2563eb;
+    --brand-action-hover: #1d4ed8;
+    --on-brand-action: #ffffff;
+    --text-primary: hsl(var(--foreground));
+    --text-muted: hsl(var(--muted-foreground));
+    --surface: hsl(var(--card));
+    --border-color: hsl(var(--border));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-readable {
+    color: hsl(var(--foreground));
+  }
+  .text-readable-muted {
+    color: hsl(var(--muted-foreground));
+  }
+  .bg-surface {
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+  }
+  .bg-brand-action {
+    background-color: var(--brand-action);
+    color: var(--on-brand-action);
+  }
+  .text-brand-action {
+    color: var(--brand-action);
+  }
+  .border-theme {
+    border-color: hsl(var(--border));
+  }
+}
